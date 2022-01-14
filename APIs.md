@@ -1,1 +1,65 @@
-APIs
+## 1. Initialize Main Class
+
+The `FeatureExtractionTool` class is the main class of this toolkit. The initialization function takes in 5 arguments:
+
+- `config`*(Required)*: Python dictionary or path to a JSON file or name of an example config.
+- `dataset_root_dir`: Path to datasets parent directory. Used when extracting dataset features with `dataset_name`. 
+- `tmp_dir`: Temporary directory path. *Default*: `'~/.MSA-FET/tmp'`.
+- `log_dir`: Log directory path. *Default*: `'~/.MSA-FET/log'`.
+- `verbose`: Verbose level of stdout. `0` for error, `1` for info, `2` for debug. *Default*: `1`.
+
+Example code:
+```python
+# Initialize with example config & change temp dir
+fet = FeatureExtractionTool(config="librosa", tmp_dir="/tmp")
+
+# Initialize with custom_config.json & suppress output
+fet = FeatureExtractionTool(config="custom_config.json", verbose=0)
+```
+
+## 2. Extract Features for a Single Video
+
+The `FeatureExtractionTool.run_single()` function extract features from a single video file. It takes in 4 arguments:
+
+- `in_file`*(Required)*: Path to input video file.
+- `out_file`: Path to output file. If omitted, no output file will be created. 
+- `text_file`: Path to text transcript file. *Required when extracting text features.*
+- `return_type`: `'pt'` for pytorch tensor, `'np'` for numpy array. Default: `'np'`.
+
+Example code:
+```python
+# Extract visual feature with default openface config from input.mp4
+fet = FeatureExtractionTool("openface")
+feature = fet.run_single("input.mp4")
+print(feature)
+
+# Extract multimodal feature with custom config file and save features to features.pkl
+fet = FeatureExtractionTool("custom_config.json")
+fet.run_single(in_file="input.mp4", out_file="feature.pkl", text_file="input.txt")
+```
+
+## 3. Extract Features for a Dataset Folder
+
+The `FeatureExtractionTool.run_dataset()` function extract features from a specifically arranged dataset folder. The function takes in 9 arguments:
+
+- `dataset_name`: Name of the dataset to be extracted. *Either `dataset_name` or `dataset_dir` must be specified.*
+- `dataset_root_dir`: Path to datasets parent directory, will override the value specified at initialization. *Required when using `dataset_name`.*
+- `dataset_dir`: Path to folder of dataset to be extracted. *Either `dataset_name` or `dataset_dir` must be specified.*
+- `out_file`: Output feature file. If not specified, features will be saved under the dataset directory with the name `'feature-{timestamp}.pkl'`.
+- `return_type`: `'pt'` for pytorch tensor, `'np'` for numpy array. Default: `'np'`.
+- `num_workers`: Number of workers for parallel processing. Default: `4`.
+- `batch_size`: Batch size for parallel processing. Default: `32`.
+- `progress_q`: Reserved for M-SENA platform. Multiprocessing queue used for reporting progress.
+- `task_id`: Reserved for M-SENA platform. Task ID.
+
+Example Code:
+
+```python
+# Extract audio features for MOSI using default opensmile config
+fet = FeatureExtractionTool("opensmile")
+fet.run_dataset(dataset_dir='MSA-Datasets/MOSI', out_file="./feature_audio.pkl")
+
+# Extract multimodal features for MOSI using custom config file
+fet = FeatureExtractionTool("custom_config.json", dataset_root_dir="MSA-Datasets")
+fet.run_dataset("MOSI", out_file="./feature.pkl")
+```
