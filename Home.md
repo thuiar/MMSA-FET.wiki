@@ -16,7 +16,7 @@ For the OpenFaceExtractor to work, a few system-wide dependancies are needed. Se
 
 MMSA-FET is fairly easy to use. Below is a basic example on how to extract features for a single video file and a dataset folder.
 
-> **Note:** The dataset folder should be arranged the same way as the MMSA Framework does, see [Dataset Folder Structure](https://github.com/FlameSky-S/MMSA-FET/wiki/Dataset-Folder-Structure) for details. Arranged datasets can be downloaded [here](https://pan.baidu.com/s/1oksuDEkkd3vGg2oBMBxiVw) with code `ctgs`
+> **Note:** The dataset folder should be arranged the same way as the MMSA Framework does, see [Dataset and Structure](https://github.com/FlameSky-S/MMSA-FET/wiki/Dataset-and-Structure) for details. Arranged datasets can be downloaded [here](https://pan.baidu.com/s/1oksuDEkkd3vGg2oBMBxiVw) with code `ctgs`
 
 ```python
 from MSA_FET import FeatureExtractionTool
