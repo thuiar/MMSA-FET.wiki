@@ -30,7 +30,7 @@ print(feature)
 feature = fet.run_dataset(dataset_dir="~/MOSI", out_file="output/feature.pkl")
 ```
 
-The `config.json` is the path to a custom config file, the format of which is introduced [here](#3.-Config-File)
+The `config.json` is the path to a custom config file, the format of which is introduced [here](#3-Config-File)
 
 For more details, please read [Usage]().
 
