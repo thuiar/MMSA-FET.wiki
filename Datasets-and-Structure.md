@@ -1,3 +1,8 @@
+## Datasets
+
+MMSA-FET currently supports three MSA datasets: [CMU-MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [CMU-MOSEI](https://aclanthology.org/P18-1208.pdf) and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/). You can easily add your own dataset as long as your dataset folder follow the structure described below. 
+
+## Folder Structure & Label File
 The Dataset folders and label files should follow a certain structure for MMSA and MMSA-FET to work properly. The well arranged datasets can be downloaded from [BaiduYun Drive](https://pan.baidu.com/s/1oksuDEkkd3vGg2oBMBxiVw) with code `ctgs`.
 
 - The structure should be as follows:
