@@ -47,6 +47,16 @@ Config files in MMSA-FET are json files containing 3 sections: `audio`, `video` 
 
 ### 1.3 Wav2vec2
 
+```javascript
+{
+  "audio": {
+    "tool": "wav2vec",
+    "sample_rate": 16000,                       // better use the same sample rate as the pretrained model
+    "pretrained": "facebook/wav2vec2-base-960h" // pretrained model name passed to huggingface transformers
+  }
+}
+```
+
 ## 2. Video Tools
 
 ### 2.1 OpenFace
