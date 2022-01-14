@@ -1,21 +1,21 @@
 Configurations
 
-## Audio Tools
+## 1. Audio Tools
 
-### Librosa
+### 1.1 Librosa
 
-### openSMILE
+### 1.2 openSMILE
 
-### Wav2vec2
+### 1.3 Wav2vec2
 
-## Video Tools
+## 2. Video Tools
 
-### OpenFace
+### 2.1 OpenFace
 
-### Mediapipe
+### 2.2 Mediapipe
 
-## Text Tools
+## 3. Text Tools
 
-### BERT
+### 3.1 BERT
 
-### XLNet
+### 3.2 XLNet
