@@ -2,13 +2,13 @@
 
 MMSA-Feature Extraction Tool extracts multimodal features for Multimodal Sentiment Analysis Datasets. It integrates several commonly used tools for visual, acoustic and text modality. The extracted features are compatible with the [MMSA](https://github.com/thuiar/MMSA) Framework and thus can be used directly. The tool can also extract features for single videos.
 
-## 1. INSTALLATION
+## 1. Installation
 
 ```bash
 $ pip install MMSA-FET
 ```
 
-## 2. QUICK START
+## 2. Quick Start
 
 ```python
 from MSA_FET import FeatureExtractionTool
@@ -26,7 +26,7 @@ feature = fet.run_dataset(dataset_dir="~/MOSI", out_file="output/feature.pkl")
 
 For more details, please read [Wiki]().
 
-## 3. CONFIG FILE
+## 3. Config File
 
 The tool comes with a few example configs which can be used like below.
 
@@ -82,4 +82,4 @@ For customized features, you'll have to provide a config file which is in the fo
 }
 ```
 
-## 4. SUPPORTED TOOLS & FEATURES
+## 4. Supported Tools & Features
