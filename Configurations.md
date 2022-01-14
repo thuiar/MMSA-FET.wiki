@@ -8,16 +8,16 @@ Config files in MMSA-FET are json files containing 3 sections: `audio`, `video` 
 {
   "audio": {
     "tool": "librosa",
-    "sample_rate": null,          // null means auto detect
+    "sample_rate": null,        // null means auto detect
     "args": {
       "mfcc": {
         "n_mfcc": 20,
         "htk": true
       },
-      "rms": {},                  // remove this line if you don't need rms feature
-      "zero_crossing_rate": {},   // remove this line if you don't need zero_crossing_rate feature
-      "spectral_rolloff": {},     // remove this line if you don't need spectral_rolloff feature
-      "spectral_centroid": {}     // remove this line if you don't need spectral_centroid feature
+      "rms": {},                // remove this line if you don't need rms feature
+      "zero_crossing_rate": {}, // remove this line if you don't need zero_crossing_rate feature
+      "spectral_rolloff": {},   // remove this line if you don't need spectral_rolloff feature
+      "spectral_centroid": {}   // remove this line if you don't need spectral_centroid feature
 
       // add more features to your need here. 
       // supported features are listed on this page: https://librosa.org/doc/latest/feature.html
@@ -33,12 +33,12 @@ Config files in MMSA-FET are json files containing 3 sections: `audio`, `video` 
 {
   "audio": {
     "tool": "opensmile",
-    "sample_rate": 16000,               // opensmile uses 16000 bitrate
+    "sample_rate": 16000,             // opensmile uses 16000 bitrate
     "args": {
-      "feature_set": "eGeMAPS",         // opensmile feature sets: https://audeering.github.io/opensmile-python/api-smile.html#featureset
-      "feature_level": "Functionals",   // opensmile config: https://audeering.github.io/opensmile-python/api-smile.html#featurelevel
-      "start": null,                    // passed to opensmile.process_signal: 
-      "end": null                       // https://audeering.github.io/opensmile-python/api-smile.html#opensmile.Smile.process_signal
+      "feature_set": "eGeMAPS",       // opensmile feature sets: https://audeering.github.io/opensmile-python/api-smile.html#featureset
+      "feature_level": "Functionals", // opensmile config: https://audeering.github.io/opensmile-python/api-smile.html#featurelevel
+      "start": null,                  // passed to opensmile.process_signal: 
+      "end": null                     // https://audeering.github.io/opensmile-python/api-smile.html#opensmile.Smile.process_signal
     }
   }
 }
@@ -61,10 +61,69 @@ Config files in MMSA-FET are json files containing 3 sections: `audio`, `video` 
 
 ### 2.1 OpenFace
 
+```javascript
+{
+  "video": {
+    "tool": "openface",      // features are discribed here: https://github.com/TadasBaltrusaitis/OpenFace/wiki/Output-Format
+    "fps": 25,               // how many images to generate in one second of the video
+    "average_over": 3,       // average results of n frames
+    "args": {
+      "hogalign": false,     // generate HOG binary file (cannot be used by MMSA)
+      "simalign": false,     // generate images of aligned faces (for visualization)
+      "nobadaligned": false, // don't generate images for faces that are badly aligned, will save disk space
+      "landmark_2D": true,   // facial landmarks in 2D
+      "landmark_3D": false,  // facial landmarks in 3D
+      "pdmparams": false,    // rigid face shape (location, scale and rotation) and non-rigid face shape (deformation due to expression and identity)
+      "head_pose": true,     // head pose
+      "action_units": true,  // action units: https://github.com/TadasBaltrusaitis/OpenFace/wiki/Action-Units
+      "gaze": true,          // gaze related features
+      "tracked": false       // output video with detected landmarks
+    }
+  }
+}
+```
+
 ### 2.2 Mediapipe
+
+```javascript
+{
+  "video": {
+    "tool": "mediapipe",
+    "fps": 25,                                 // how many images to generate in one second of the video
+    "args": {
+      "face_mesh": {                           // face_mesh mode, only facial landmarks
+        "refine_landmarks": true,              // more landmarks around eyes
+        "min_detection_confidence": 0.35,      // range between [0.0, 1.0]
+        "min_tracking_confidence": 0.5         // range between [0.0, 1.0]
+      },
+      "holistic": {
+        "model_complexity": 1,                 // 0, 1 or 2. The higher, the more accurate & slower
+        "smooth_landmarks": true,              // filter landmarks across different input images to reduce jitter
+        "enable_segmentation": true,           // visualization, mask background
+        "smooth_segmentation": true,           // visualization, reduce jitter
+        "min_detection_confidence": 0.5,       // range between [0.0, 1.0]
+        "min_tracking_confidence": 0.5         // range between [0.0, 1.0], if lower than this, will invoke face detection
+      },
+      "visualize": false,                      // output visulized landmarks, ignored when extracting datasets
+      "visualize_dir": "~/.MMSA-FET/visualize" // image output directory
+    }
+  }
+}
+```
 
 ## 3. Text Tools
 
 ### 3.1 BERT
+
+```javascript
+{
+  "text": {
+    "model": "bert",
+    "device": "cpu",                   // due to unresolved issue of pytorch dataloader, gpu is supported only when num_workers is set to 0
+    "pretrained": "bert-base-uncased", // pretrained model name passed to huggingface transformers
+    "args": {}
+  }
+}
+```
 
 ### 3.2 XLNet
