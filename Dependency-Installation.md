@@ -58,10 +58,19 @@ $ sudo apt-get install libopenblas-dev
 
 ### 1.4 Models
 
+Due to the package size limitation on PyPi, large files cannot be shipped with the package. Users need to manually download the files and copy to designated directories. 
+
 - Download the four `.dat` files from [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace/wiki/Model-download#manual-download) or [BaiduYun Drive]()
-- Copy the files to this specific folder under MMSA-FET installation directory: `$prefix/lib/pythonX.Y/site-packages/MSA_FET/exts/OpenFace`. `$prefix` should be something like `anaconda3/envs/env_name` if you're virtual environments, or something like `/usr/local` if you're using the system python environment. 
+- Copy the files to this specific folder under MMSA-FET installation directory: `$prefix/lib/pythonX.Y/site-packages/MSA_FET/exts/OpenFace`. `$prefix` should be something like `~/anaconda3/envs/env_name` if you're virtual environments, or something like `/usr/local` if you're using the system python environment. 
 
 ## 2. Windows Installation (Needs Testing)
+
+Due to the package size limitation on PyPi, large files cannot be shipped with the package. Users need to manually download the files and copy to designated directories. 
+
+For OpenFace to work properly on Windows, four `.dll` files are needed: `openblas.dll`, `opencv_ffmpeg410.dll`, `opencv_ffmpeg410_64.dll` and `opencv_world410.dll`. 
+
+- Download the four `.dll` files from OpenFace [release](https://github.com/TadasBaltrusaitis/OpenFace/releases/tag/OpenFace_2.2.0)(need to locate and extract the four dlls) or [BaiduYun Drive]()
+- Copy the files to `$prefix/Lib/site-packages/MSA_FET/exts/OpenFace`. The `$prefix` should be something like `~/anaconda3/envs/env_name` if you're virtual environments, or something like `C:/PythonXY` if you're using the system python environment. 
 
 ## 3. Python Dependencies
 
