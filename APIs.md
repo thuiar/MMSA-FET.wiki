@@ -17,7 +17,7 @@ fet = FeatureExtractionTool(config="librosa", tmp_dir="/tmp")
 fet = FeatureExtractionTool(config="custom_config.json", verbose=0)
 ```
 
-## 2. Extract Features for a Single Video
+## 2. Extract Features for Video Files
 
 The `FeatureExtractionTool.run_single()` function extract features from a single video file. It takes in 4 arguments:
 
@@ -38,7 +38,7 @@ fet = FeatureExtractionTool("custom_config.json")
 fet.run_single(in_file="input.mp4", out_file="feature.pkl", text_file="input.txt")
 ```
 
-## 3. Extract Features for a Dataset Folder
+## 3. Extract Features for Datasets
 
 The `FeatureExtractionTool.run_dataset()` function extract features from a specifically arranged dataset folder. The function takes in 9 arguments:
 
