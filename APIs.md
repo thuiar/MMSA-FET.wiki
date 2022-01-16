@@ -34,6 +34,7 @@ feature = fet.run_single("input.mp4")
 print(feature)
 
 # Extract multimodal feature with custom config file and save features to features.pkl
+# the parameter 'text_file' is required if text features are to be extracted
 fet = FeatureExtractionTool("custom_config.json")
 fet.run_single(in_file="input.mp4", out_file="feature.pkl", text_file="input.txt")
 ```
