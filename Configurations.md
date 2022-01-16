@@ -1,4 +1,6 @@
-Config files in MMSA-FET are json files containing 3 sections: `audio`, `video` and `text`. An overall template is shown [here](https://github.com/FlameSky-S/MMSA-FET/wiki#3-config-file). In this page, detailed configurations for each tool is introduced. 
+Config files in MMSA-FET are json files containing 3 sections: `audio`, `video` and `text`. You can extract unimodal features as well as multimodal features, just remove any section you don't need. 
+
+An overall template is shown [here](https://github.com/FlameSky-S/MMSA-FET/wiki#3-config-file). In this page, detailed configurations for each tool is introduced. 
 
 ## 1. Audio Tools
 
