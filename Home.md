@@ -10,7 +10,7 @@ MMSA-Feature Extraction Toolkit is available from Pypi:
 $ pip install MMSA-FET
 ```
 
-For the OpenFaceExtractor to work, a few system-wide dependancies are needed. See [Dependency Installation](https://github.com/FlameSky-S/MMSA-FET/wiki/Dependency-Installation) for more information.
+> **Note:** For the OpenFaceExtractor to work, a few system-wide dependancies are needed. See [Dependency Installation](https://github.com/FlameSky-S/MMSA-FET/wiki/Dependency-Installation) for more information.
 
 ## 2. Quick Start
 
@@ -32,7 +32,7 @@ print(feature)
 feature = fet.run_dataset(dataset_dir="~/MOSI", out_file="output/feature.pkl")
 ```
 
-The `config.json` is the path to a custom config file, the format of which is introduced [here](#3-Config-File).
+The `config.json` is the path to a custom config file, the format of which is introduced below.
 
 For more details, please read [APIs](https://github.com/FlameSky-S/MMSA-FET/wiki/APIs).
 
@@ -51,7 +51,7 @@ fet = FeatureExtractionTool(config="bert")
 fet = FeatureExtractionTool(config="xlnet")
 ```
 
-For customized features, you'll have to provide a config file which is in the following format.
+For customized features, you'll have to provide a config file which is in the following format. To extract unimodal features, just remove unnecessary modalities from the json file.
 
 ```json
 {
