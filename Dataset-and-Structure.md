@@ -1,11 +1,13 @@
 ## Datasets
 
-MMSA-FET currently supports three MSA datasets: [CMU-MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [CMU-MOSEI](https://aclanthology.org/P18-1208.pdf) and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/). You can easily add your own dataset as long as your dataset folder follow the structure described below. 
+MMSA-FET currently supports three MSA datasets: [CMU-MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [CMU-MOSEI](https://aclanthology.org/P18-1208.pdf) and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/). The raw videos and label files can be downloaded [here]() with code ``. 
+
+You can add your own dataset as long as your dataset folder follow the structure described below. 
 
 ## Folder Structure & Label File
-The Dataset folders and label files should follow a certain structure for MMSA and MMSA-FET to work properly. The well arranged datasets can be downloaded from [BaiduYun Drive](https://pan.baidu.com/s/1oksuDEkkd3vGg2oBMBxiVw) with code `ctgs`.
+The datasets need to be organized in a specific folder structure for MMSA-FET to work properly on them. 
 
-- The structure should be as follows:
+- The dataset files should be organized as follows:
 
   ```text
   .
@@ -28,7 +30,7 @@ The Dataset folders and label files should follow a certain structure for MMSA a
   ...
   ```
 
-- The `label.csv` file should contain below columns in exact same order. The below example corresponds to the above folder structure. 
+- The `label.csv` file should contain columns in exact same order as the below example. The example corresponds to the above folder structure. 
 
   ```CSV
   video_id,clip_id,text,label,label_T,label_A,label_V,annotation,mode
