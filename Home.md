@@ -1,5 +1,10 @@
 # MMSA-Feature Extraction Toolkit
 
+[![](https://badgen.net/badge/license/GPL-3.0/green)](#License) 
+[![](https://badgen.net/pypi/v/MMSA-FET)](https://pypi.org/project/MMSA-FET/) 
+![](https://badgen.net/pypi/python/MMSA-FET/)
+[![](https://badgen.net/badge/contact/THUIAR/purple)](https://thuiar.github.io/)
+
 MMSA-Feature Extraction Toolkit extracts multimodal features for Multimodal Sentiment Analysis Datasets. It integrates several commonly used tools for visual, acoustic and text modality. The extracted features are compatible with the [MMSA](https://github.com/thuiar/MMSA) Framework and thus can be used directly. The tool can also extract features for single videos.
 
 ## 1. Installation
@@ -37,7 +42,7 @@ feature = fet.run_dataset(dataset_dir="~/MOSI", out_file="output/feature.pkl")
 
 The `custom_config.json` is the path to a custom config file, the format of which is introduced below.
 
-For detailed usage, please read [APIs](https://github.com/FlameSky-S/MMSA-FET/wiki/APIs).
+For detailed usage, please read [APIs](https://github.com/FlameSky-S/MMSA-FET/wiki/APIs) and [Command Line Arguments](https://github.com/FlameSky-S/MMSA-FET/wiki/Command-Line-Arguments).
 
 ## 3. Config File
 
@@ -51,12 +56,31 @@ fet = FeatureExtractionTool(config="wav2vec")
 fet = FeatureExtractionTool(config="openface")
 fet = FeatureExtractionTool(config="mediapipe")
 fet = FeatureExtractionTool(config="bert")
-fet = FeatureExtractionTool(config="xlnet")
+fet = FeatureExtractionTool(config="roberta")
 ```
 
-For customized features, you'll have to provide a config file which is in the following format. 
+For customized features, you can: 
 
-The below example extracts features of all three modalities. To extract unimodal features, just remove unnecessary sections from the file.
+1. Edit the default configs and pass a dictionary to the config parameter like the example below:
+
+```python
+from MSA_FET import FeatureExtractionTool, get_default_config
+
+# here we only extract audio and video features
+config_a = get_default_config('opensmile')
+config_v = get_default_config('openface')
+
+# modify default config
+config_a['audio']['args']['feature_level'] = 'LowLevelDescriptors'
+
+# combine audio and video configs
+config = {**config_a, **config_v}
+
+# initialize
+fet = FeatureExtractionTool(config=config)
+```
+
+3. Provide a config json file. The below example extracts features of all three modalities. To extract unimodal features, just remove unnecessary sections from the file.
 
 ```json
 {
