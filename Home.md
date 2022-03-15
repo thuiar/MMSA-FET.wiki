@@ -169,7 +169,7 @@ fet = FeatureExtractionTool(config=config)
 
   Integrated from huggingface transformers. Detailed configurations can be found [here](https://github.com/FlameSky-S/MMSA-FET/wiki/Configurations#32-xlnet).
 
-### 5 Citation
+## 5. Citation
 
 If you find our work useful, don't hesitate to cite our paper:
 
