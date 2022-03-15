@@ -11,7 +11,7 @@ This work is included in the ACL-2022 DEMO paper: [M-SENA: An Integrated Platfor
 
 ## 1. Installation
 
-MMSA-Feature Extraction Toolkit is available from PyPI. Due to package size limitation on PyPi, large model files cannot be shipped with the package. Users need to run a post install command to download these files manually.
+MMSA-Feature Extraction Toolkit is available from PyPI. Due to package size limitation on PyPi, large model files cannot be shipped with the package. Users need to run a post install command to download these files manually. If you can't access Google Drive, please refer to [this page](https://github.com/FlameSky-S/MMSA-FET/wiki/Dependency-Installation#2-post-installation-script) for manual download. 
 
 ```bash
 # Install package from PyPI
