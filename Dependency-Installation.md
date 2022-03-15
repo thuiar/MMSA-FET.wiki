@@ -84,3 +84,6 @@ Normally the `pip install` command will handle the python dependency packages. T
 - pandas >= 1.2.5
 - tqdm >= 4.62.2
 - gdown >= 4.4.0
+- scenedetect >= 0.5.6.1
+- scipy >= 1.7.3
+- python_speech_features >= 0.6
