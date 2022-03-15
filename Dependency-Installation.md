@@ -1,6 +1,6 @@
-## 1. Unix Installation
+## 1. Linux Installation
 
-For OpenFace binaries to work, a few dependencies needs to be installed system-wide. You'll probably need admin priviledge for this.
+For OpenFace binaries to work on Linux platform, a few dependencies needs to be installed system-wide. You'll probably need admin priviledge for this.
 
 ### 1.1 OpenBLAS
 
@@ -56,21 +56,17 @@ $ sudo apt-get install libopenblas-dev
   $ sudo ldconfig;
   ```
 
-### 1.4 Models
 
-Due to the package size limitation on PyPi, large files cannot be shipped with the package. Users need to manually download the files and copy to designated directories. 
+## 2. Post Installation Script
 
-- Download the four `.dat` files from [OpenFace](https://github.com/TadasBaltrusaitis/OpenFace/wiki/Model-download#manual-download) or [BaiduYun Drive]()
-- Copy the files to this specific folder under MMSA-FET installation directory: `$prefix/lib/pythonX.Y/site-packages/MSA_FET/exts/OpenFace/model/patch_experts`. `$prefix` should be something like `~/anaconda3/envs/env_name` if you're virtual environments, or something like `/usr/local` if you're using the system python environment. 
+Normally the `python -m MSA_FET install` command will handle large file downloads properly. However, if you have trouble accessing Google Drive, you have to download the files from [BaiduYunDisk]() code ``, and place the `ext` folder under MMSA-FET installation directory, which should be something like `~/anaconda3/envs/ENV_NAME/lib/pythonX.Y/site-packages/MSA_FET` if you're using anaconda. 
 
-## 2. Windows Installation (Needs Testing)
+The post installation script basically does 3 things:
 
-Due to the package size limitation on PyPi, large files cannot be shipped with the package. Users need to manually download the files and copy to designated directories. 
+1. Download OpenFace models. 
+2. On Windows, download OpenFace executables and dependencies. On Linux, Download OpenFace executable file and set permission. 
+3. Download Other trained models. e.g. TalkNet models. 
 
-For OpenFace to work properly on Windows, four `.dll` files are needed: `openblas.dll`, `opencv_ffmpeg410.dll`, `opencv_ffmpeg410_64.dll` and `opencv_world410.dll`. 
-
-- Download the four `.dll` files from OpenFace [release](https://github.com/TadasBaltrusaitis/OpenFace/releases/tag/OpenFace_2.2.0)(need to locate and extract the four dlls) or [BaiduYun Drive]()
-- Copy the files to `$prefix/Lib/site-packages/MSA_FET/exts/OpenFace/model/patch_experts`. The `$prefix` should be something like `~/anaconda3/envs/env_name` if you're virtual environments, or something like `C:/PythonXY` if you're using the system python environment. 
 
 ## 3. Python Dependencies
 
