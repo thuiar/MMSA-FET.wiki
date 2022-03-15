@@ -1,4 +1,33 @@
-## 1. Initialize Main Class
+## 1. Customize Configs
+
+The `get_default_config` function returns configs in python dictionaries. It takes only one argument which is the name of the extraction method.
+Supported methods are: `'bert'`, `'glove'`, `'librosa'`, `'mediapipe'`, `'openface'`, `'opensmile'`, `'roberta'`, `'wav2vec'`.
+
+Example code:
+```python
+# Get default config for OpenFace & alter
+config_v = get_default_config('openface')
+# Enable Active Speaker Detection
+config_v['video']['multiFace']['enable'] = True 
+
+# Get default config for openSMILE & alter
+config_a = get_default_config('opensmile')
+# Use LLD features
+config_a['audio']['args']['feature_level'] = 'LowLevelDescriptors'
+
+# Get default config for bert & alter
+config_t = get_default_config('bert')
+# Switch to Chinese
+config_t['text']['pretrained'] = 'bert-base-chinese'
+
+# Combine the three modalities
+config = {**config_a, **config_v, **config_t}
+
+# Initialize main class
+fet = FeatureExtractionTool(config)
+```
+
+## 2. Initialize Main Class
 
 The `FeatureExtractionTool` class is the main class of this toolkit. The initialization function takes in 5 arguments:
 
