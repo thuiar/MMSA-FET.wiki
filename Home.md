@@ -7,6 +7,8 @@
 
 MMSA-Feature Extraction Toolkit extracts multimodal features for Multimodal Sentiment Analysis Datasets. It integrates several commonly used tools for visual, acoustic and text modality. The extracted features are compatible with the [MMSA](https://github.com/thuiar/MMSA) Framework and thus can be used directly. The tool can also extract features for single videos.
 
+This work is included in the ACL-2022 DEMO paper: [M-SENA: An Integrated Platform for Multimodal Sentiment Analysis]()
+
 ## 1. Installation
 
 MMSA-Feature Extraction Toolkit is available from PyPI. Due to package size limitation on PyPi, large model files cannot be shipped with the package. Users need to run a post install command to download these files manually.
@@ -166,3 +168,11 @@ fet = FeatureExtractionTool(config=config)
 - **XLNet** ([link](https://huggingface.co/docs/transformers/model_doc/xlnet))
 
   Integrated from huggingface transformers. Detailed configurations can be found [here](https://github.com/FlameSky-S/MMSA-FET/wiki/Configurations#32-xlnet).
+
+### 5 Citation
+
+If you find our work useful, don't hesitate to cite our paper:
+
+```text
+In Progress
+```
