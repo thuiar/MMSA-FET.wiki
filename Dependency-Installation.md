@@ -53,7 +53,7 @@ $ sudo apt-get install libopenblas-dev
   $ cmake ..
   $ cmake --build . --config Release
   $ sudo make install
-  $ sudo ldconfig;
+  $ sudo ldconfig
   ```
 
 
