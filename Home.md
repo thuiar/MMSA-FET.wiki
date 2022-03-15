@@ -14,7 +14,7 @@ MMSA-Feature Extraction Toolkit is available from PyPI. Due to package size limi
 ```bash
 # Install package from PyPI
 $ pip install MMSA-FET
-# Download models & libraries
+# Download models & libraries from Google Drive. Use --proxy if needed.
 $ python -m MSA_FET install
 ```
 
@@ -152,6 +152,10 @@ fet = FeatureExtractionTool(config=config)
 - **MediaPipe** ([link](https://google.github.io/mediapipe/))
 
   Supports [face](https://google.github.io/mediapipe/solutions/face_mesh.html) mesh and [holistic](https://google.github.io/mediapipe/solutions/holistic)(face, hand, pose) solutions. Detailed configurations can be found [here](https://github.com/FlameSky-S/MMSA-FET/wiki/Configurations#22-mediapipe).
+
+- **TalkNet**([link]())
+
+  TalkNet is used to support Active Speaker Detection in case there are multiple human faces in the video. 
 
 ### 4.3 Text Tools
 
