@@ -59,7 +59,7 @@ $ sudo apt-get install libopenblas-dev
 
 ## 2. Post Installation Script
 
-Normally the `python -m MSA_FET install` command will handle large file downloads properly. However, if you have trouble accessing Google Drive, you have to download the files from [BaiduYunDisk]() code ``, and place the `ext` folder under MMSA-FET installation directory, which should be something like `~/anaconda3/envs/ENV_NAME/lib/pythonX.Y/site-packages/MSA_FET` if you're using anaconda. 
+Normally the `python -m MSA_FET install` command will handle large file downloads properly. However, if you have trouble accessing Google Drive, you have to download the files from [BaiduYunDisk](https://pan.baidu.com/s/1JllX0eJ2URPU8N1do62X1Q?pwd=y857), and place the `ext` folder under MMSA-FET installation directory, which should be something like `~/anaconda3/envs/ENV_NAME/lib/pythonX.Y/site-packages/MSA_FET` if you're using anaconda. 
 
 The post installation script basically does 3 things:
 
