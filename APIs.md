@@ -70,7 +70,9 @@ fet.run_single(in_file="input.mp4", out_file="feature.pkl", text_file="input.txt
 
 ## 3. Extract Features for Datasets
 
-The `FeatureExtractionTool.run_dataset()` function extract features from a specifically arranged dataset folder. The function takes in 9 arguments:
+> **Note:** To extract features for datasets, the datasets need to be organized in a specific file structure, and a `label.csv` file is needed. See [Dataset and Structure](https://github.com/FlameSky-S/MMSA-FET/wiki/Dataset-and-Structure) for details. Raw video files and label files for MOSI, MOSEI and CH-SIMS can be downloaded [here]() with code ``.
+
+The `FeatureExtractionTool.run_dataset()` function extract features from a specificly arranged dataset folder. The function takes in 9 arguments:
 
 - `dataset_name`: Name of the dataset to be extracted. *Either `dataset_name` or `dataset_dir` must be specified.*
 - `dataset_root_dir`: Path to datasets parent directory, will override the value specified at initialization. *Required when using `dataset_name`.*
@@ -79,6 +81,10 @@ The `FeatureExtractionTool.run_dataset()` function extract features from a speci
 - `return_type`: `'pt'` for pytorch tensor, `'np'` for numpy array. Default: `'np'`.
 - `num_workers`: Number of workers for parallel processing. Default: `4`.
 - `batch_size`: Batch size for parallel processing. Default: `32`.
+- `skip_bad_data`: Skip bad data when loading dataset. Default: `True`.
+- `padding_value`: padding value for sequence padding. `'zero'` or `'norm'`. Default: `'zero'`.
+- `padding_location`: padding location for sequence padding. `'end'` or `'start'`. Default: `'end'`.
+- `face_detection_failure`: action to take when face detection fails. `'skip'` the frame or `'pad'` with zeros. Default: `'skip'`.
 - `progress_q`: Reserved for M-SENA platform. Multiprocessing queue used for reporting progress.
 - `task_id`: Reserved for M-SENA platform. Task ID.
 
