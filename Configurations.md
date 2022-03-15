@@ -68,7 +68,15 @@ An overall template is shown [here](https://github.com/FlameSky-S/MMSA-FET/wiki#
   "video": {
     "tool": "openface",      // features are discribed here: https://github.com/TadasBaltrusaitis/OpenFace/wiki/Output-Format
     "fps": 25,               // how many images to generate in one second of the video
-    "average_over": 3,       // average results of n frames
+    "multiFace": {           // TalkNet ASD configs
+      "enable": false,       // enable ASD
+      "facedetScale": 0.25,
+      "minTrack": 10,
+      "numFailedDet": 10,
+      "minFaceSize": 1,
+      "cropScale": 0.4
+    },
+    "average_over": 1,       // average results of n frames
     "args": {
       "hogalign": false,     // generate HOG binary file (cannot be used by MMSA)
       "simalign": false,     // generate images of aligned faces (for visualization)
@@ -92,6 +100,14 @@ An overall template is shown [here](https://github.com/FlameSky-S/MMSA-FET/wiki#
   "video": {
     "tool": "mediapipe",
     "fps": 25,                                 // how many images to generate in one second of the video
+    "multiFace": {                             // TalkNet ASD configs
+      "enable": false,                         // enable ASD
+      "facedetScale": 0.25,
+      "minTrack": 10,
+      "numFailedDet": 10,
+      "minFaceSize": 1,
+      "cropScale": 0.4
+    },
     "args": {
       "face_mesh": {                           // face_mesh mode, only facial landmarks
         "refine_landmarks": true,              // more landmarks around eyes
@@ -112,6 +128,10 @@ An overall template is shown [here](https://github.com/FlameSky-S/MMSA-FET/wiki#
   }
 }
 ```
+
+### 2.3 TalkNet
+
+TalkNet config is a section inside other video tools' config. See above examples.
 
 ## 3. Text Tools
 
