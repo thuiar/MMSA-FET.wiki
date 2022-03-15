@@ -83,3 +83,4 @@ Normally the `pip install` command will handle the python dependency packages. T
 - numpy >= 1.20.3
 - pandas >= 1.2.5
 - tqdm >= 4.62.2
+- gdown >= 4.4.0
