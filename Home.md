@@ -153,7 +153,7 @@ fet = FeatureExtractionTool(config=config)
 
   Supports [face](https://google.github.io/mediapipe/solutions/face_mesh.html) mesh and [holistic](https://google.github.io/mediapipe/solutions/holistic)(face, hand, pose) solutions. Detailed configurations can be found [here](https://github.com/FlameSky-S/MMSA-FET/wiki/Configurations#22-mediapipe).
 
-- **TalkNet**([link]())
+- **TalkNet**([link](https://github.com/TaoRuijie/TalkNet_ASD))
 
   TalkNet is used to support Active Speaker Detection in case there are multiple human faces in the video. 
 
