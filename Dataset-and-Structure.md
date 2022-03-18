@@ -46,3 +46,7 @@ The datasets need to be organized in a specific folder structure for MMSA-FET to
   video_002 ,0001    ,ANYHOW IT WAS REALLY GOOD          ,2.4   ,        ,        ,        ,Positive   ,train
   video_002 ,0002    ,I MEAN THEY DID A LITTLE BIT OF IT ,-1.0  ,        ,        ,        ,Negative   ,train
   ```
+
+## Feature File
+
+MMSA-FET generates feature pickle files which are compatible with [MMSA](https://github.com/thuiar/MMSA). The feature file is organized as described in [MMSA wiki](https://github.com/thuiar/MMSA/wiki#2-datasets)
