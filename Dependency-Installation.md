@@ -56,7 +56,13 @@ $ sudo apt-get install libopenblas-dev
   $ sudo ldconfig
   ```
 
-### 1.4 FFmpeg
+### 1.4 Boost
+
+  ```bash
+  $ sudo apt install libboost-all-dev
+  ```
+
+### 1.5 FFmpeg
 
 In case you don't have ffmpeg installed, run `sudo apt install ffmpeg` on Ubuntu or equivalent commands on other Linux distributions. Refer to [FFmpeg Official Website](https://ffmpeg.org/download.html) for more information. 
 
