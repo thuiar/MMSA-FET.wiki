@@ -1,10 +1,9 @@
 ## Datasets
 
-MMSA-FET currently supports three MSA datasets: [CMU-MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [CMU-MOSEI](https://aclanthology.org/P18-1208.pdf) and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/). The raw videos, feature files and label files can be downloaded from the following links. Due to storage limitation, we're unable to upload raw videos to Google Drive. 
+MMSA-FET currently supports three MSA datasets: [CMU-MOSI](https://ieeexplore.ieee.org/abstract/document/7742221), [CMU-MOSEI](https://aclanthology.org/P18-1208.pdf) and [CH-SIMS](https://aclanthology.org/2020.acl-main.343/). The raw videos, feature files and label files can be downloaded from the following links.
 
-- All files: [BaiduYun Disk](https://pan.baidu.com/s/1maIw13yINOco46d47KYhAg?pwd=3dcu)
-- Feature and label files only: [Google Drive](https://drive.google.com/drive/folders/12M5AeBnpjVzeNIcLromJRDq_-jNg0vHY?usp=sharing)
-- MOSEI unaligned_50.pkl: [Google Drive](https://drive.google.com/drive/folders/19Nurt_SbWbmZqXgLFepaWOGQOgxlSv_C?usp=sharing)
+- [BaiduYun Disk](https://pan.baidu.com/s/1U75smJMuCeiu5GCWgUeSag?pwd=t0d7)
+- [Google Drive](https://drive.google.com/drive/folders/1A2S4pqCHryGmiqnNSPLv7rEg63WvjCSk?usp=sharing)
 
 You can add your own dataset as long as your dataset folder follow the structure described below. 
 
