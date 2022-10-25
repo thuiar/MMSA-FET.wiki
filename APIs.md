@@ -5,6 +5,8 @@ Supported methods are: `'bert'`, `'glove'`, `'librosa'`, `'mediapipe'`, `'openfa
 
 Example code:
 ```python
+from MSA_FET import get_default_config, FeatureExtractionTool
+
 # Get default config for OpenFace & alter
 config_v = get_default_config('openface')
 # Enable Active Speaker Detection
@@ -39,6 +41,8 @@ The `FeatureExtractionTool` class is the main class of this toolkit. The initial
 
 Example code:
 ```python
+from MSA_FET import FeatureExtractionTool
+
 # Initialize with example config & change temp dir
 fet = FeatureExtractionTool(config="librosa", tmp_dir="/tmp")
 
@@ -57,6 +61,8 @@ The `FeatureExtractionTool.run_single()` function extract features from a single
 
 Example code:
 ```python
+from MSA_FET import FeatureExtractionTool
+
 # Extract visual feature with default openface config from input.mp4
 fet = FeatureExtractionTool("openface")
 feature = fet.run_single("input.mp4")
@@ -70,32 +76,36 @@ fet.run_single(in_file="input.mp4", out_file="feature.pkl", text_file="input.txt
 
 ## 3. Extract Features for Datasets
 
-> **Note:** To extract features for datasets, the datasets need to be organized in a specific file structure, and a `label.csv` file is needed. See [Dataset and Structure](https://github.com/FlameSky-S/MMSA-FET/wiki/Dataset-and-Structure) for details. Raw video files and label files for MOSI, MOSEI and CH-SIMS can be downloaded [here]() with code ``.
+> **Note:** To extract features for datasets, the datasets need to be organized in a specific file structure, and a `label.csv` file is needed. See [Dataset and Structure](https://github.com/FlameSky-S/MMSA-FET/wiki/Dataset-and-Structure) for details. Raw video files and label files for MOSI, MOSEI and CH-SIMS can be downloaded [here](https://github.com/thuiar/MMSA#2-datasets).
 
-The `FeatureExtractionTool.run_dataset()` function extract features from a specificly arranged dataset folder. The function takes in 9 arguments:
+> **Note:** From version v_0.4.0, the `run_dataset` function has been rewritten to support multiprocessing. To enable this we have to reconstruct the code thus the function is no longer a class method under `FeatureExtractionTool` class. It is a stand alone function which needs to be imported directly. See below examples for reference. 
 
-- `dataset_name`: Name of the dataset to be extracted. *Either `dataset_name` or `dataset_dir` must be specified.*
-- `dataset_root_dir`: Path to datasets parent directory, will override the value specified at initialization. *Required when using `dataset_name`.*
-- `dataset_dir`: Path to folder of dataset to be extracted. *Either `dataset_name` or `dataset_dir` must be specified.*
-- `out_file`: Output feature file. If not specified, features will be saved under the dataset directory with the name `'feature-{timestamp}.pkl'`.
+The `run_dataset()` function extract features from a specificly arranged dataset folder. The function takes in 9 arguments:
+
+- `config`: Python dictionary of config, or path to a JSON file, or name of an example config.
+- `dataset_dir`: Path to dataset directory. If specified, will override 'dataset_name'. 
+- `out_file`: Output feature file. If not specified, features will be saved under the dataset directory with the name 'feature.pkl'.
 - `return_type`: `'pt'` for pytorch tensor, `'np'` for numpy array. Default: `'np'`.
 - `num_workers`: Number of workers for parallel processing. Default: `4`.
-- `batch_size`: Batch size for parallel processing. Default: `32`.
-- `skip_bad_data`: Skip bad data when loading dataset. Default: `True`.
 - `padding_value`: padding value for sequence padding. `'zero'` or `'norm'`. Default: `'zero'`.
 - `padding_location`: padding location for sequence padding. `'end'` or `'start'`. Default: `'end'`.
 - `face_detection_failure`: action to take when face detection fails. `'skip'` the frame or `'pad'` with zeros. Default: `'skip'`.
+- `tmp_dir`: Directory for temporary files. Default: `'~/.MSA-FET/tmp'`.
+- `log_dir`: Log directory. Default: `'~/.MSA-FET/log'`.
+- `log_level`: Verbose level of stdout. Default: `logging.INFO`
 - `progress_q`: Reserved for M-SENA platform. Multiprocessing queue used for reporting progress.
 - `task_id`: Reserved for M-SENA platform. Task ID.
 
 Example Code:
 
 ```python
-# Extract audio features for MOSI using default opensmile config
-fet = FeatureExtractionTool("opensmile")
-fet.run_dataset(dataset_dir='MSA-Datasets/MOSI', out_file="./feature_audio.pkl")
+from MSA_FET import run_dataset
 
-# Extract multimodal features for MOSI using custom config file
-fet = FeatureExtractionTool("custom_config.json", dataset_root_dir="MSA-Datasets")
-fet.run_dataset("MOSI", out_file="./feature.pkl")
+# Extract audio features for MOSI using default aligned feature config
+run_dataset(
+    config = 'aligned', 
+    dataset_dir = 'MSA-Datasets/MOSI', 
+    out_file = './feature_aligned.pkl',
+    num_workers = 8
+)
 ```
