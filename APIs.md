@@ -1,7 +1,7 @@
 ## 1. Customize Configs
 
 The `get_default_config` function returns configs in python dictionaries. It takes only one argument which is the name of the extraction method.
-Supported methods are: `'bert'`, `'glove'`, `'librosa'`, `'mediapipe'`, `'openface'`, `'opensmile'`, `'roberta'`, `'wav2vec'`.
+Supported methods are: `'bert'`, `'glove'`, `'librosa'`, `'mediapipe'`, `'openface'`, `'opensmile'`, `'roberta'`, `'wav2vec'`, `'aligned'`.
 
 Example code:
 ```python
